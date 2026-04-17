@@ -1,0 +1,484 @@
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+}
+
+/* CONTAINER */
+.reading-container {
+  height: 100vh;
+  background: #1b1b3a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BOX */
+.reading-box {
+  width: 950px;
+  height: 500px;
+  border: 2px solid #d4af37;
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: #d4af37;
+  position: relative;
+  z-index: 2;
+}
+
+/* INNER BORDER */
+.reading-box::before {
+  content: "";
+  position: absolute;
+  width: 92%;
+  height: 90%;
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 20px;
+}
+
+/* GARIS SUDUT (ELEGAN) */
+.corner {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(212,175,55,0.3);
+}
+
+.top-left {
+  top: 20px;
+  left: 20px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.top-right {
+  top: 20px;
+  right: 20px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.bottom-left {
+  bottom: 20px;
+  left: 20px;
+  border-right: none;
+  border-top: none;
+}
+
+.bottom-right {
+  bottom: 20px;
+  right: 20px;
+  border-left: none;
+  border-top: none;
+}
+
+/* TEXT */
+.small-title {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.reading-box h1 {
+  font-size: 60px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* BUTTON */
+.reading-box button {
+  margin-top: 30px;
+  padding: 10px 30px;
+  border-radius: 20px;
+  border: 1px solid #d4af37;
+  background: transparent;
+  color: #d4af37;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* HOVER */
+.reading-box button:hover {
+  background: #d4af37;
+  color: #1b1b3a;
+  transform: translateY(-2px);
+  .reading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+}
+
+/* RESULT */
+.result {
+  margin-top: 20px;
+  text-align: center;
+}
+/* TAROT CARD */
+.tarot-card {
+  margin-top: 40px;
+  width: 280px;
+
+  border-radius: 20px;
+  border: 2px solid gold;
+
+  background: #1b1b3a;
+  padding: 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  box-shadow: 0 0 30px rgba(255,215,0,0.4);
+
+  animation: flip 0.6s ease;
+}
+
+/* ANIMASI FLIP */
+@keyframes flip {
+  from {
+    transform: rotateY(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+/* JUDUL */
+.tarot-card h2 {
+  margin-top: 15px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.tarot-card p {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* DESKRIPSI */
+.tarot-card p {
+  font-size: 14px;
+}
+/* TAROT CARD */
+.tarot-card {
+  margin-top: 40px;
+  width: 250px;
+  border-radius: 15px;
+
+  background: #1b1b3a;
+  border: 2px solid gold;
+
+  padding: 15px;
+  text-align: center;
+  color: gold;
+
+  box-shadow: 0 0 30px rgba(255,215,0,0.4);
+
+  animation: flip 0.6s ease;
+}
+
+/* GAMBAR */
+.tarot-card img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+
+  border-radius: 12px;
+  border: 2px solid rgba(255,215,0,0.6);
+
+  display: block;
+}
+
+/* ANIMASI */
+@keyframes flip {
+  from {
+    transform: rotateY(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+/* ✨ BINTANG BERGERAK */
+.reading-container::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  background:
+    radial-gradient(2px 2px at 20% 30%, gold, transparent),
+    radial-gradient(2px 2px at 70% 60%, gold, transparent),
+    radial-gradient(1px 1px at 40% 80%, gold, transparent),
+    radial-gradient(2px 2px at 80% 20%, gold, transparent);
+
+  animation: starsMove 10s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50px); }
+}
+.reading-container::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,215,0,0.2), transparent);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(80px);
+}
+button {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 10px gold;
+  }
+  50% {
+    box-shadow: 0 0 30px gold;
+  }
+  100% {
+    box-shadow: 0 0 10px gold;
+  }
+}
+.reading-title {
+  color: gold;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.reading-sub {
+  color: #aaa;
+  margin-bottom: 20px;
+}
+/* FORTUNE BOX */
+.fortune-box {
+  text-align: center;
+  color: gold;
+  animation: fadeIn 0.5s ease;
+}
+
+.good {
+  margin-top: 15px;
+  color: #4cffb0;
+}
+
+.bad {
+  color: #ff6b6b;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fortune-box h2 {
+  font-size: 24px;
+  color: #f5d06f;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.good {
+  color: #7fffd4;
+  font-style: italic;
+}
+
+.bad {
+  color: #ff8a8a;
+  font-style: italic;
+}
+
+.closing {
+  color: #ddd;
+  font-style: italic;
+  opacity: 0.8;
+}
+/* WRAPPER */
+.fortune-box {
+  max-width: 800px;
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+/* INTRO */
+.fortune-intro {
+  font-size: 28px;
+  color: #f5d06f;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  text-shadow: 0 0 10px rgba(255,215,0,0.3);
+}
+
+/* CARD STYLE TEXT */
+.fortune-item {
+  margin: 20px 0;
+  padding: 15px 25px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,215,0,0.2);
+  backdrop-filter: blur(6px);
+  transition: 0.3s;
+}
+
+/* GOOD */
+.good {
+  color: #7ef9c6;
+}
+
+/* BAD */
+.bad {
+  color: #ff7a7a;
+}
+
+/* CLOSING */
+.closing {
+  color: #ddd;
+  font-style: italic;
+}
+
+/* ANIMASI */
+.fade {
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOADER */
+.loader {
+  margin-top: 30px;
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,215,0,0.2);
+  border-top: 3px solid gold;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* BOX UTAMA */
+.reading-box {
+  width: 950px;
+  height: 550px;
+  border: 2px solid #d4af37;
+  border-radius: 25px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden; /* 🔥 penting */
+}
+
+/* WRAPPER CARD */
+.tarot-card {
+  max-width: 280px; /* 🔥 batasi ukuran */
+  width: 100%;
+
+  padding: 15px;
+  border-radius: 20px;
+
+  background: rgba(20, 10, 50, 0.7);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255,215,0,0.3);
+
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  animation: fadeUp 0.6s ease;
+}
+
+/* GAMBAR */
+.tarot-card img {
+  width: 100%;
+  max-height: 320px; /* 🔥 ini kunci */
+  object-fit: contain; /* biar gak kepotong */
+
+  border-radius: 12px;
+}
+
+/* JUDUL */
+.tarot-card h2 {
+  margin-top: 10px;
+  color: #d4af37;
+  font-size: 20px;
+}
+
+/* DESKRIPSI */
+.tarot-card p {
+  color: #ccc;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* ANIMASI */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* POSISI CARD LEBIH TENGAH */
+.tarot-card {
+  margin-top: -40px; /* 🔥 naik dikit */
+
+  transform: translateY(0);
+  animation: floatCard 3s ease-in-out infinite, fadeUp 0.6s ease;
+}
+
+/* EFEK NGAMBANG */
+@keyframes floatCard {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}

@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+}
+
+/* CONTAINER */
+.tarot-container {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #1b1b3a, #0a0a2a);
+  color: #d4af37;
+  text-align: center;
+  padding: 50px;
+}
+
+/* GRID */
+.zodiac-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+/* CARD */
+.zodiac {
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(212,175,55,0.3);
+  cursor: pointer;
+  transition: 0.4s;
+  background: rgba(255,255,255,0.03);
+
+  /* efek kaca */
+  backdrop-filter: blur(10px);
+
+  /* glow halus */
+  box-shadow: 0 0 10px rgba(212,175,55,0.1);
+}
+
+/* HOVER EFFECT */
+.zodiac:hover {
+  transform: translateY(-12px) scale(1.04);
+
+  box-shadow:
+    0 0 20px rgba(212,175,55,0.4),
+    0 0 40px rgba(212,175,55,0.2);
+
+  border: 1px solid #d4af37;
+}
+
+/* POPUP BACKGROUND */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.4s;
+}
+
+/* POPUP BOX */
+.popup-box {
+  background: #1b1b3a;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid #d4af37;
+  text-align: center;
+  width: 300px;
+  animation: scaleUp 0.3s ease;
+}
+
+/* BUTTON */
+.popup-box button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #d4af37;
+  color: black;
+  cursor: pointer;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.7); }
+  to { transform: scale(1); }
+}
+.zodiac {
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
